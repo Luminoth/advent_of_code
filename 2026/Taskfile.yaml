@@ -1,0 +1,24 @@
+version: "3"
+
+set:
+  - nounset
+
+tasks:
+  new:
+    preconditions:
+      - sh: test -n "{{.CLI_ARGS}}"
+        msg: "usage: task new -- day<n>"
+      - sh: test ! -e "{{.CLI_ARGS}}"
+        msg: "{{.CLI_ARGS}} already exists"
+    cmds:
+      - cargo new --quiet {{.CLI_ARGS}}
+      - touch {{.CLI_ARGS}}/input.txt
+      - cp {{.TASKFILE_DIR}}/../templates/main.rs {{.CLI_ARGS}}/src/main.rs
+    silent: true
+  run:
+    preconditions:
+      - sh: test -n "{{.CLI_ARGS}}"
+        msg: "usage: task run -- day<n>"
+    cmds:
+      - cargo run --bin {{.CLI_ARGS}}
+    silent: true
