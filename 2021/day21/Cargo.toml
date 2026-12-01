@@ -7,4 +7,4 @@ edition = "2021"
 
 [dependencies]
 cached = "0.26"
-regex = "1.5"
+regex.workspace = true
