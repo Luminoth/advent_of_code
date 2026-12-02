@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use std::collections::HashMap;
 
 fn part1(input: impl AsRef<[u32]>) {
@@ -6,7 +7,7 @@ fn part1(input: impl AsRef<[u32]>) {
         *counts.entry(*id).or_insert(0) += 1;
     }
     let mut sorted: Vec<_> = counts.into_iter().collect();
-    sorted.sort_by(|a, b| b.1.cmp(&a.1));
+    sorted.sort_by_key(|entry| Reverse(entry.1));
 
     let result = sorted[0].0 * sorted[1].0 * sorted[2].0;
     assert!(result == 164978112);
