@@ -79,30 +79,28 @@ fn push_button(button: Button, value: u32) -> u32 {
         Button::Backspace => value / 10,
     };
 
-    println!("{value}: {button:?} = {result}");
+    //println!("{value}: {button:?} = {result}");
     result
 }
 
 fn part1(buttons: &Vec<Button>) {
-    println!("{:?}", buttons);
-
     let mut seen = HashSet::new();
 
     let mut total = 0;
-    for i in 0..buttons.len() {
-        let x = push_button(buttons[i], 0);
+    for buttoni in buttons {
+        let x = push_button(*buttoni, 0);
         if seen.insert(x) {
             total += x;
         }
 
-        for j in 0..buttons.len() {
-            let y = push_button(buttons[j], x);
+        for buttonj in buttons {
+            let y = push_button(*buttonj, x);
             if seen.insert(y) {
                 total += y;
             }
 
-            for k in 0..buttons.len() {
-                let z = push_button(buttons[k], y);
+            for buttonk in buttons {
+                let z = push_button(*buttonk, y);
                 if seen.insert(z) {
                     total += z;
                 }
@@ -121,7 +119,7 @@ fn part2(buttons: &Vec<Button>) {
 fn main() {
     let input = include_str!("../input.txt");
 
-    let buttons = input.split_whitespace().map(|v| Button::from(v)).collect();
+    let buttons = input.split_whitespace().map(Button::from).collect();
 
     part1(&buttons);
     part2(&buttons);
