@@ -16,6 +16,7 @@
 * In Rust, `rem_euclid()` does modulus (% is remainder)
 * When generating / checking properties for a vast range of numbers, it is often much faster to generate the numbers with the property and then check if they fall within the given ranges, rather than iterating through every number in the ranges and checking the property.
 * Tight loop allocations are obviously bad
+* BFS / DFS comes up a lot in solving certain types of problems, be ready to implement as needed
 
 ## Other Sorts of Solvers
 
