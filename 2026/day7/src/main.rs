@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use std::collections::HashMap;
 
 use regex::Regex;
@@ -92,8 +90,6 @@ fn resolve_location(
 }
 
 fn part1(instructions: &HashMap<String, Vec<Instruction>>, mut resolved: HashMap<String, Coord>) {
-    let _ = instructions;
-
     let shovel_coords = resolve_location("SHOVEL", instructions, &mut resolved);
 
     assert!(shovel_coords.x == 13048 && shovel_coords.y == 18671);
