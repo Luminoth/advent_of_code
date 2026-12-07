@@ -1,6 +1,15 @@
 use std::collections::{HashMap, HashSet};
 
+// TODO: the simpler solution for part1 is a BFS from all of the edges
+// to find the center, which leads into the solution for part 2,
+// which needs those BFS distances
+
 fn remove_non_centers(input: &mut HashMap<u32, HashSet<u32>>, candidates: &mut HashSet<u32>) {
+    // TODO: this is bugged and only gets lucky on my input
+    // instead of removing only outer edges from candidates
+    // it should remove *all* outter edges
+    // (where connections < 4)
+
     let mut remove = HashSet::new();
     for candidate in candidates.iter() {
         // if the candidate is connected to an edge,
