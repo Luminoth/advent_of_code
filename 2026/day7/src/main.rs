@@ -89,15 +89,15 @@ fn resolve_location(
     *resolved.get(location).unwrap()
 }
 
-fn part1(instructions: &HashMap<String, Vec<Instruction>>, mut resolved: HashMap<String, Coord>) {
-    let shovel_coords = resolve_location("SHOVEL", instructions, &mut resolved);
+fn part1(instructions: &HashMap<String, Vec<Instruction>>, resolved: &mut HashMap<String, Coord>) {
+    let shovel_coords = resolve_location("SHOVEL", instructions, resolved);
 
     assert!(shovel_coords.x == 13048 && shovel_coords.y == 18671);
     println!("SHOVEL coords: {},{}", shovel_coords.x, shovel_coords.y);
 }
 
-fn part2(instructions: &HashMap<String, Vec<Instruction>>) {
-    let _ = instructions;
+fn part2(_instructions: &HashMap<String, Vec<Instruction>>, _resolved: &HashMap<String, Coord>) {
+    // TODO: this is probably "find the corner locations and then where they cross in the middle" or something ...
 }
 
 fn main() {
@@ -115,6 +115,6 @@ fn main() {
         entry.push(instruction);
     });
 
-    part1(&instructions, resolved);
-    part2(&instructions);
+    part1(&instructions, &mut resolved);
+    part2(&instructions, &resolved);
 }
