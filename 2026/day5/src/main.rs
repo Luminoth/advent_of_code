@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+// TODO: a BFS is a better solution for this and makes the second part doable
+
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 enum Button {
     Number(u32),
